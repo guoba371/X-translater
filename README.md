@@ -195,3 +195,15 @@ tools/
 发现 X 又改版、译文不出现了，欢迎提
 [Issue](https://github.com/guoba371/X-translater/issues)，附上：
 浏览器版本、X 页面截图、F12 Console 里的报错（尤其是 `[对读]` 开头的那条）。
+
+## 许可
+
+[MIT](LICENSE) © 2026 guoba371
+
+可自由使用、修改、分发、商用，保留版权声明即可。
+
+---
+
+本项目与 X Corp.、Google 均无隶属关系。「X」「Twitter」是其各自所有者的商标，
+此处仅用于说明适用范围。
+

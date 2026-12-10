@@ -1,14 +1,14 @@
 {
   "name": "tools",
   "version": "1.0.0",
-  "description": "",
+  "description": "对读的开发与测试脚本（jsdom 行为测试 + 真 Chrome 端到端测试）",
   "main": "mock-data.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "jsdom": "^31.0.1"
