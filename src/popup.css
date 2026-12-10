@@ -1,0 +1,393 @@
+/* 对读 · popup
+ * 视觉：译者的批注本。纸面偏冷，墨色为主，青绿只作“这是译文”的信号色。
+ */
+
+:root {
+  --paper: #f7f8f5;
+  --paper-edge: #e7e9e3;
+  --ink: #101619;
+  --ink-soft: #5d6a70;
+  --ink-faint: #93a0a4;
+  --accent: #1b6b62;
+  --accent-wash: rgba(27, 107, 98, 0.09);
+  --rule: rgba(16, 22, 25, 0.12);
+
+  --serif: 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', SimSun, Georgia, serif;
+  --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14181a;
+    --paper-edge: #232a2d;
+    --ink: #e9ece7;
+    --ink-soft: #9aa7ac;
+    --ink-faint: #6c797e;
+    --accent: #5fb9a9;
+    --accent-wash: rgba(95, 185, 169, 0.14);
+    --rule: rgba(233, 236, 231, 0.14);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 332px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  padding: 18px 18px 14px;
+  position: relative;
+}
+
+/* 装订线：一条贯穿的竖线，呼应页面里的译文轨道 */
+.sheet::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 18px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent) 22%, var(--paper-edge) 22%, var(--paper-edge) 100%);
+}
+
+/* ---------- 报头 ---------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-left: 4px;
+}
+
+.mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.mark-a {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.62;
+  padding-left: 3px;
+}
+
+.mark-b {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1;
+  padding-right: 3px;
+}
+
+.masthead-text h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.tagline {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 模式控制 ---------- */
+
+.control {
+  margin-top: 18px;
+  padding-left: 4px;
+}
+
+.label {
+  margin: 0 0 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.segmented {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--paper);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.segmented .thumb {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / 3);
+  background: var(--ink);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented .thumb {
+    transition: none;
+  }
+}
+
+.segmented button {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 9px 0 10px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--rule);
+}
+
+.segmented button[aria-checked='true'] {
+  color: var(--paper);
+}
+
+.segmented button:hover:not([aria-checked='true']) {
+  color: var(--ink);
+}
+
+.segmented button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-faint);
+  min-height: 16px;
+}
+
+/* ---------- 设置行 ---------- */
+
+.settings {
+  margin-top: 16px;
+  padding-left: 4px;
+  border-top: 1px solid var(--rule);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  cursor: pointer;
+}
+
+.row + .row {
+  border-top: 1px solid var(--rule);
+}
+
+.row-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.row-label small {
+  font-size: 11px;
+  color: var(--ink-faint);
+  line-height: 1.35;
+}
+
+select {
+  appearance: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 6px 26px 6px 9px;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* 开关 */
+input[type='checkbox'] {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper-edge);
+  position: relative;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+input[type='checkbox']:checked::after {
+  transform: translateX(14px);
+}
+
+input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 示例 ---------- */
+
+.sample {
+  margin: 4px 0 0;
+  padding: 11px 12px 11px 0;
+  border-top: 1px solid var(--rule);
+  padding-left: 4px;
+}
+
+.sample-label {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+  margin: 0 0 7px;
+}
+
+.sample-tweet {
+  display: flex;
+  gap: 9px;
+}
+
+.sample-rail {
+  flex: 0 0 auto;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent-wash);
+  position: relative;
+  margin-top: 2px;
+}
+
+.sample-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.sample-lines p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.sample-en {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.sample-zh {
+  margin-top: 3px !important;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ---------- 页脚 ---------- */
+
+.footnote {
+  margin-top: 6px;
+  padding-left: 4px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+
+.footnote p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+
+.fineprint {
+  margin-top: 3px !important;
+  color: var(--ink-faint);
+  opacity: 0.8;
+}
+
+kbd {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  padding: 1px 4px;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: var(--ink-soft);
+}

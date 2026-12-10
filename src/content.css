@@ -1,0 +1,178 @@
+/* 对读 · 页面内译文样式
+ * 设计意图：像双语书里的“边注”——左侧一根细轨，译文比原文低半档，
+ * 不抢原文的注意力，但一眼能找到。
+ * 配色全部走 currentColor，自动跟随 X 的浅色 / 暗色 / 夜间主题。
+ */
+
+/* 三态开关 */
+html[data-dy-mode='off'] .dy-box {
+  display: none !important;
+}
+
+html[data-dy-mode='zh'] .dy-src-hidden {
+  display: none !important;
+}
+
+/* 译文容器 */
+.dy-box {
+  display: flex;
+  align-items: stretch;
+  margin: 7px 0 2px;
+  font-family: inherit;
+  animation: dy-in 180ms ease-out both;
+}
+
+@keyframes dy-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dy-box {
+    animation: none;
+  }
+}
+
+/* 左侧细轨：点击折叠 / 展开 */
+.dy-rail {
+  flex: 0 0 auto;
+  width: 15px;
+  margin-right: 10px;
+  cursor: pointer;
+  position: relative;
+  border-radius: 2px;
+}
+
+.dy-rail::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.26;
+  transition: opacity 140ms ease;
+}
+
+/* 轨顶的小刻痕：像书页边注的定位记号 */
+.dy-rail::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.62;
+}
+
+.dy-rail:hover::before {
+  opacity: 0.6;
+}
+
+.dy-box[data-dy-open='0'] .dy-rail::before {
+  opacity: 0.12;
+}
+
+.dy-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.dy-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.74;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 译文模式下，译文成为主角 */
+html[data-dy-mode='zh'] .dy-text {
+  font-size: 15px;
+  line-height: 1.55;
+  opacity: 1;
+}
+
+html[data-dy-mode='zh'] .dy-box {
+  margin: 2px 0 4px;
+}
+
+/* 折叠后只留一根轨道 */
+.dy-box[data-dy-open='0'] .dy-body {
+  display: none;
+}
+
+/* 加载态：一行流动的灰条 */
+.dy-box[data-dy-state='loading'] .dy-text {
+  min-height: 20px;
+}
+
+.dy-box[data-dy-state='loading'] .dy-text::after {
+  content: '';
+  display: block;
+  height: 12px;
+  width: 62%;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.12;
+  animation: dy-breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes dy-breathe {
+  0%,
+  100% {
+    opacity: 0.08;
+    width: 42%;
+  }
+  50% {
+    opacity: 0.18;
+    width: 66%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dy-box[data-dy-state='loading'] .dy-text::after {
+    animation: none;
+    width: 56%;
+    opacity: 0.12;
+  }
+}
+
+/* 失败态 */
+.dy-box[data-dy-state='error'] .dy-text {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+/* 双语模式下，被折叠的原文略微退后 */
+html[data-dy-mode='dual'] .dy-src-dim {
+  opacity: 0.45;
+  transition: opacity 160ms ease;
+}
+
+/* 窄屏（手机版 X）收紧间距 */
+@media (max-width: 500px) {
+  .dy-rail {
+    width: 11px;
+    margin-right: 8px;
+  }
+  .dy-rail::before {
+    left: 3px;
+  }
+  .dy-text {
+    font-size: 14px;
+  }
+}

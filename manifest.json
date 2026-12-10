@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "对读 · Twitter 中英对照",
+  "short_name": "对读",
+  "version": "1.1.0",
+  "description": "在 X（Twitter）上逐条对照显示中文译文，一键切换 原文 / 双语 / 译文。",
+  "minimum_chrome_version": "109",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://clients5.google.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "src/shared.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "对读 · Twitter 中英对照",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "cycle-mode": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "切换 原文 / 双语 / 译文"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjg4HplLRevV3OaKuERsm6IrIk4k9TRyxK9i7HIq00l6Gl8K4fIr4vsm3b1ScHMWAeHoJGBNpwNb20eivDQ+22qyiyEX2QT3v/YSN1dlEPGlfD0QKtWdmow5sCjuyU0Z3s4vsBpRBAXa/CmNzp5Pfx9d2dzOsppr8FqpukKnQwXkwqC0kI33Zpk/otf3OvBy6YFk+VrDJWqDZBzckevNMHwR0sCQ1hvulS0xbGU/ZI5HqZ3JZe/64jvaBILoZjy4QvGA5lj+pT53lxVihfb+TMENxnSfAd6LAk0edgBgbQwVv8iBeaUbM8UFVjmWM3lv0GvRUUp1GXAHn2IskdtR9DQIDAQAB"
+}

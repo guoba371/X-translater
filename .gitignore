@@ -1,0 +1,19 @@
+# 依赖与构建产物
+node_modules/
+tools/node_modules/
+.npm-cache/
+
+# 测试用的临时 Chrome 配置
+.chrome-e2e/
+.chrome-probe/
+
+# 私有签名密钥：只用于本地复现扩展 ID，绝不入库
+tools/.extension-key.pem
+
+# 工作区数据
+.workbuddy/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+*.log

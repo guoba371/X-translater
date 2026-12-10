@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Home / X</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #fff;
+        color: #0f1419;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 15px;
+      }
+      .timeline { max-width: 600px; }
+      article {
+        display: flex;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #eff3f4;
+      }
+      .avatar { width: 40px; height: 40px; border-radius: 50%; background: #cfd9de; flex: none; }
+      .body { flex: 1; min-width: 0; }
+      .head { font-size: 15px; margin-bottom: 2px; }
+      .head b { font-weight: 700; }
+      .head span { color: #536471; font-weight: 400; }
+      /* 2026 版 X 的正文容器靠样式类区分，不再有 data-testid */
+      .tweet-body { line-height: 1.4; white-space: pre-wrap; }
+      .actions { display: flex; gap: 40px; margin-top: 10px; color: #536471; font-size: 13px; }
+
+      /* 暗色主题：验证译文样式只靠 currentColor 就能跟随 */
+      @media (prefers-color-scheme: dark) {
+        body { background: #000; color: #e7e9ea; }
+        article { border-bottom-color: #2f3336; }
+        .avatar { background: #333639; }
+        .head span, .actions { color: #71767b; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav"></div>
+    <div class="timeline" id="timeline"></div>
+    <script>
+      /* 只用真实推文的 DOM 结构，不引入任何扩展脚本：
+         注入必须来自扩展自身的 content_scripts（matches: x.com）。 */
+      const TWEETS = [
+        {
+          name: 'Naval',
+          handle: '@naval · 2h',
+          text: `The best way to get rich is to build something people want.
+
+Most people optimize for looking busy instead of being useful.`,
+        },
+        {
+          name: 'Paul Graham',
+          handle: '@paulg · 4h',
+          text: 'Write an essay to figure out what you think, not to show what you know.',
+        },
+        {
+          name: '林一',
+          handle: '@lin_yi · 5h',
+          text: '今天把扩展跑通了，剩下的就是细节打磨。',
+        },
+        {
+          name: 'Design Details',
+          handle: '@designdetails · 6h',
+          text: 'Good typography is invisible. Bad typography is everywhere.',
+        },
+        {
+          name: 'Link only',
+          handle: '@linkonly · 7h',
+          text: 'https://example.com/a-very-long-url-without-any-prose-at-all',
+        },
+      ];
+
+      const timeline = document.getElementById('timeline');
+      for (const t of TWEETS) {
+        const art = document.createElement('article');
+        /* 结构与 2026 版 X 一致：没有 data-testid，正文是
+           text-body font-normal text-primary + dir="auto"；
+           用户名是 text-body font-semibold，用来验证不会被误抓。 */
+        art.innerHTML = `
+          <div class="avatar"></div>
+          <div class="body">
+            <div class="head">
+              <div class="text-body font-semibold text-primary block" dir="auto"></div>
+              <span></span>
+            </div>
+            <div class="max-w-full text-body font-normal text-primary whitespace-pre-wrap wrap-anywhere tweet-body" dir="auto"></div>
+            <div class="actions"><span>12</span><span>48</span><span>320</span></div>
+          </div>`;
+        art.querySelector('.head [dir="auto"]').textContent = t.name;
+        art.querySelector('.head span').textContent = t.handle;
+        art.querySelector('.tweet-body').textContent = t.text;
+        timeline.appendChild(art);
+      }
+      window.__fixtureReady = true;
+    </script>
+  </body>
+</html>
