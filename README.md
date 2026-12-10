@@ -27,12 +27,15 @@
 
 ### 第一步：下载
 
-打开 [github.com/guoba371/X-translater](https://github.com/guoba371/X-translater)，
-点右上角绿色的 **Code** 按钮 → **Download ZIP**。
+打开 **[Releases 页面](https://github.com/guoba371/X-translater/releases/latest)**，
+下载 `X-translater-v1.1.0.zip`（只含扩展本体，体积小，推荐）。
+
+也可以在仓库首页点绿色的 **Code** 按钮 → **Download ZIP**，下载完整源码包
+（含开发与测试脚本，多了 `tools/` 目录）。
 
 ### 第二步：解压
 
-把下载到的 `X-translater-main.zip` 解压到**一个不会被你随手删掉的地方**，
+把下载到的 zip 解压到**一个不会被你随手删掉的地方**，
 比如 `D:\Extensions\X-translater`。
 
 > ⚠️ 解压出来的文件夹**不能删**。Chrome 是直接从那个文件夹读取扩展的，
@@ -43,8 +46,8 @@
 1. 打开 Chrome，地址栏输入 `chrome://extensions` 回车；
 2. 打开右上角的 **开发者模式** 开关；
 3. 点左上角出现的 **加载已解压的扩展程序**；
-4. 选中**包含 `manifest.json` 的那一层文件夹**（就是第二步解压出来的
-   `X-translater-main`，点进去应该能直接看到 `manifest.json`、`src`、`icons`）。
+4. 选中**包含 `manifest.json` 的那一层文件夹**（解压后可能是 `X-translater`
+   或 `X-translater-main`，点进去应该能直接看到 `manifest.json`、`src`、`icons`）。
 
 装好后工具栏会出现一个「对读」图标，扩展列表里能看到「对读 · Twitter 中英对照」。
 
